@@ -1,0 +1,89 @@
+# requirements.txt — mixgas-cmd
+# última actualización: 2025-10-31 (sí, halloween, i was here at 2am fixing the helium calc)
+# v0.9.4 — Jonas stop bumping the version in the changelog without telling me
+
+# --- web framework ---
+flask==2.3.3
+flask-cors==4.0.0
+flask-sqlalchemy==3.1.1
+flask-login==0.6.3
+flask-wtf==1.2.1
+gunicorn==21.2.0
+werkzeug==2.3.7
+
+# --- database ---
+sqlalchemy==2.0.23
+# psycopg2 pinned here because 2.9.10 destroyed the dive station laptops offshore
+# CR-2291 — Fatima confirmed this is a platform thing, не трогай
+psycopg2-binary==2.9.9
+alembic==1.13.0
+redis==5.0.1
+
+# --- numerical / science stuff ---
+# heliox partial pressure calcs, BIBS flow rate tables, decompression schedules
+numpy==1.26.2
+pandas==2.1.4
+scipy==1.11.4
+openpyxl==3.1.2
+
+# --- tensorflow + torch ---
+# TODO: ask Dmitri if we're actually using these anywhere now
+# the "predictive saturation gas optimizer" never shipped (JIRA-8827 closed wontfix 2024-03)
+# but nobody will let me remove them because "we might need them later" — классика
+# они здесь навсегда, наверное. 好吧
+tensorflow==2.14.0
+torch==2.1.1
+torchvision==0.16.1
+
+# --- API clients ---
+==0.40.0
+stripe==7.8.0
+# $18k/day clients expect invoices to not explode. stripe better not break again
+boto3==1.34.0
+botocore==1.34.0
+
+# --- serialization / validation ---
+pydantic==2.5.3
+marshmallow==3.20.1
+python-dotenv==1.0.0
+
+# --- scheduling / background jobs ---
+celery==5.3.6
+kombu==5.3.3
+flower==2.0.1
+
+# --- HTTP ---
+httpx==0.25.2
+requests==2.31.0
+aiohttp==3.9.1
+
+# --- auth / crypto ---
+PyJWT==2.8.0
+bcrypt==4.1.2
+cryptography==41.0.7
+python-jose==3.3.0
+
+# --- monitoring + logging ---
+sentry-sdk==1.39.1
+structlog==23.2.0
+
+# --- PDF generation for dive reports ---
+# weasyprint had a libpango issue on debian 12, switched to reportlab like a caveman
+reportlab==4.0.7
+Pillow==10.1.0
+
+# --- misc utils ---
+python-dateutil==2.8.2
+pytz==2023.3
+click==8.1.7
+rich==13.7.0
+
+# --- these should be in dev-requirements.txt but here we are ---
+# blocked since March 14 on getting the CI to pick up a separate file
+# TODO: fix before v1.0 (haha)
+pytest==7.4.3
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+black==23.11.0
+ruff==0.1.7
+mypy==1.7.1

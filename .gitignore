@@ -1,0 +1,87 @@
+# mixgas-cmd .gitignore
+# started this 2022-11-03, hasn't really been "done" since
+# Henk keeps adding stuff without telling anyone — CR-2291
+
+# -----------------------------------------------
+# node garbage
+# -----------------------------------------------
+node_modules/
+.npm/
+.yarn/
+yarn-error.log
+package-lock.json
+# jk keep the lockfile actually, Dmitri yelled at me last time
+!package-lock.json
+
+# -----------------------------------------------
+# build output
+# -----------------------------------------------
+dist/
+build/
+out/
+.cache/
+*.tsbuildinfo
+
+# -----------------------------------------------
+# THE CSV FILES — это важно, не убирай
+# if you're reading this: yes we still get these from the surface team
+# yes I have asked them to use the API. yes they ignored me.
+# -----------------------------------------------
+gas_logs/
+*.gaslog.csv
+dive_*_export.csv
+**/*_BACKUP*.csv
+**/*_FINAL*.csv
+**/*_FINAL_v2*.csv
+**/*_FINAL_v2_REAL*.csv
+# je sais pas pourquoi il y en a autant
+**/*_USE_THIS_ONE*.csv
+saturation_export_*.csv
+heliox_*.csv
+trimix_*.csv
+
+# -----------------------------------------------
+# env / secrets — TODO: rotate the prod key, been meaning to since april
+# -----------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+config.local.js
+
+# -----------------------------------------------
+# editors / os
+# -----------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+!.vscode/extensions.json
+
+# -----------------------------------------------
+# logs — we have enough of these
+# 수동으로 삭제하지 마세요, 스크립트 씁시다
+# -----------------------------------------------
+logs/
+*.log
+npm-debug.log*
+dive_session_*.log
+chamber_pressure_debug_*.log
+
+# -----------------------------------------------
+# test artifacts
+# -----------------------------------------------
+coverage/
+.nyc_output/
+test-results/
+*.lcov
+
+# temp / scratch — JIRA-8827 blocked on cleaning this up since March
+scratch/
+tmp/
+_wip/
+henk_do_not_commit/
